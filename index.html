@@ -165,6 +165,42 @@
                 display: inline;
             }
         }
+
+        .utility-bar {
+            flex-wrap: wrap;
+        }
+
+        .last-checked {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .last-checked-time {
+            white-space: nowrap;
+        }
+
+        .card-meta-row {
+            flex-wrap: wrap;
+        }
+
+        .card-clock {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .card-clock-emoji {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .card-clock-time {
+            font-weight: 700;
+            font-size: 13px;
+            color: #ffffff;
+        }
+
         .crossing-quick-links {
             font-size: 14px;
             margin-bottom: 28px;
@@ -667,10 +703,12 @@
                 </p>
 
                 <!-- Utility Bar: Last Checked | Refresh | About -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-sm mb-4">
-                    <div id="lastUpdate" class="hidden flex items-center gap-2">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-sm mb-4 utility-bar">
+                    <div id="lastUpdate" class="hidden flex items-center gap-2 last-checked">
                         <span class="text-slate-400">Last checked:</span>
-                        <span class="text-amber-400 font-medium" id="updateTime"></span>
+                        <span class="text-amber-400 font-medium last-checked-time" id="updateTimeWA"></span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-amber-400 font-medium last-checked-time" id="updateTimeBC"></span>
                     </div>
                     
                     <span class="hidden sm:inline text-slate-600">|</span>
@@ -709,11 +747,9 @@
             <div id="time-change-notice" class="time-notice" role="note">
                 <p class="time-notice-heading">
                     <span class="time-notice-emoji" aria-hidden="true">⏰</span>
-                    <span>Heads up: the times they are a-changin'!</span>
+                    <span>FYI: British Columbia is now one hour ahead of Washington</span>
                 </p>
-                <p class="time-notice-lead">Starting Nov. 1, British Columbia will be one hour ahead of Washington.</p>
-                <p>This is because B.C. <a href="https://www.cascadiadaily.com/2026/mar/02/british-columbia-moves-to-year-round-daylight-saving-time/" target="_blank" rel="noopener noreferrer">decided</a> this year to "ditch the switch" and adopt permanent daylight saving time. Meanwhile, Washington will fall back an hour to standard time, until coming back into alignment with B.C. on March 14, 2027, when DST resumes.</p>
-                <p class="time-notice-footer">BorderBug will add a new clock feature on Nov. 1 to remind travelers of this new time difference.</p>
+                <p>Washington fell back to standard time on Nov. 1, while B.C. is sticking with daylight saving time <a href="https://www.cascadiadaily.com/2026/oct/29/tired-of-waiting-b-c-ditches-daylight-saving-time-while-wa-falls-back/" target="_blank" rel="noopener noreferrer">permanently</a>. The two will realign on March 14, 2027, when Washington springs forward.</p>
             </div>
             
             <!-- Mini Context Note -->
@@ -1367,6 +1403,22 @@ function doSwap(){
             return `${minutes} min`;
         }
 
+        // Clocks: Washington follows Pacific time; B.C. is fixed at UTC-7 (permanent daylight time)
+        function formatClock(zone) {
+            const timeZone = zone === 'bc' ? 'Etc/GMT+7' : 'America/Los_Angeles';
+            return new Intl.DateTimeFormat('en-US', { timeZone: timeZone, hour: 'numeric', minute: '2-digit' }).format(new Date());
+        }
+
+        function cardClockHtml(zone) {
+            return `<span class="card-clock"><span class="card-clock-emoji" aria-hidden="true">🕐</span><span class="card-clock-time" data-clock="${zone}">${formatClock(zone)}</span></span>`;
+        }
+
+        function updateClocks() {
+            document.querySelectorAll('[data-clock]').forEach(el => {
+                el.textContent = formatClock(el.dataset.clock);
+            });
+        }
+
         function getDelayColor(time) {
             const minutes = parseWaitTime(time);
             if (minutes === -1) return 'wait-gray';
@@ -1574,13 +1626,19 @@ function doSwap(){
                                     <h3 class="font-bold text-lg">${pair.usDisplay}</h3>
                                 </div>
                                 ${weatherData[pairIndex] ? `
-                                <div class="flex items-center gap-2 text-xs opacity-80 ml-7">
+                                <div class="flex items-center gap-2 text-xs opacity-80 ml-7 card-meta-row">
                                     <span class="text-lg">${getWeatherEmoji(weatherData[pairIndex].us.code)}</span>
                                     <span class="font-semibold">${weatherData[pairIndex].us.temp}°F</span>
                                     <span class="opacity-40">•</span>
                                     <span>${getWeatherDescription(weatherData[pairIndex].us.code)}</span>
+                                    <span class="opacity-40">•</span>
+                                    ${cardClockHtml('wa')}
                                 </div>
-                                ` : ''}
+                                ` : `
+                                <div class="flex items-center gap-2 text-xs opacity-80 ml-7 card-meta-row">
+                                    ${cardClockHtml('wa')}
+                                </div>
+                                `}
                             </div>
                             <span class="status-badge opacity-50">
                                 No data
@@ -1605,13 +1663,19 @@ function doSwap(){
                                 <h3 class="font-bold text-lg">${pair.usDisplay}</h3>
                             </div>
                             ${weatherData[pairIndex] ? `
-                            <div class="flex items-center gap-2 text-xs opacity-80 ml-7">
+                            <div class="flex items-center gap-2 text-xs opacity-80 ml-7 card-meta-row">
                                 <span class="text-lg">${getWeatherEmoji(weatherData[pairIndex].us.code)}</span>
                                 <span class="font-semibold">${weatherData[pairIndex].us.temp}°F</span>
                                 <span class="opacity-40">•</span>
                                 <span>${getWeatherDescription(weatherData[pairIndex].us.code)}</span>
+                                <span class="opacity-40">•</span>
+                                ${cardClockHtml('wa')}
                             </div>
-                            ` : ''}
+                            ` : `
+                            <div class="flex items-center gap-2 text-xs opacity-80 ml-7 card-meta-row">
+                                ${cardClockHtml('wa')}
+                            </div>
+                            `}
                         </div>
                         <span class="status-badge ${isOpen ? 'status-open' : 'status-closed'}">
                             ${port.status}
@@ -1705,13 +1769,19 @@ function doSwap(){
                                     <h3 class="font-bold text-lg">${pair.canadaDisplay}</h3>
                                 </div>
                                 ${weatherData[pairIndex] ? `
-                                <div class="flex items-center gap-2 text-xs opacity-80 ml-7">
+                                <div class="flex items-center gap-2 text-xs opacity-80 ml-7 card-meta-row">
                                     <span class="text-lg">${getWeatherEmoji(weatherData[pairIndex].canada.code)}</span>
                                     <span class="font-semibold">${weatherData[pairIndex].canada.temp}°C</span>
                                     <span class="opacity-40">•</span>
                                     <span>${getWeatherDescription(weatherData[pairIndex].canada.code)}</span>
+                                    <span class="opacity-40">•</span>
+                                    ${cardClockHtml('bc')}
                                 </div>
-                                ` : ''}
+                                ` : `
+                                <div class="flex items-center gap-2 text-xs opacity-80 ml-7 card-meta-row">
+                                    ${cardClockHtml('bc')}
+                                </div>
+                                `}
                             </div>
                             <span class="status-badge opacity-50">
                                 No data
@@ -1735,13 +1805,19 @@ function doSwap(){
                                 <h3 class="font-bold text-lg">${pair.canadaDisplay}</h3>
                             </div>
                             ${weatherData[pairIndex] ? `
-                            <div class="flex items-center gap-2 text-xs opacity-80 ml-7">
+                            <div class="flex items-center gap-2 text-xs opacity-80 ml-7 card-meta-row">
                                 <span class="text-lg">${getWeatherEmoji(weatherData[pairIndex].canada.code)}</span>
                                 <span class="font-semibold">${weatherData[pairIndex].canada.temp}°C</span>
                                 <span class="opacity-40">•</span>
                                 <span>${getWeatherDescription(weatherData[pairIndex].canada.code)}</span>
+                                <span class="opacity-40">•</span>
+                                ${cardClockHtml('bc')}
                             </div>
-                            ` : ''}
+                            ` : `
+                            <div class="flex items-center gap-2 text-xs opacity-80 ml-7 card-meta-row">
+                                ${cardClockHtml('bc')}
+                            </div>
+                            `}
                         </div>
                         <span class="status-badge status-open">
                             Open
@@ -1906,9 +1982,11 @@ function doSwap(){
                 content.classList.remove('hidden');
                 
                 const lastUpdate = document.getElementById('lastUpdate');
-                const updateTime = document.getElementById('updateTime');
+                const updateTimeWA = document.getElementById('updateTimeWA');
+                const updateTimeBC = document.getElementById('updateTimeBC');
                 lastUpdate.classList.remove('hidden');
-                updateTime.textContent = new Date().toLocaleTimeString();
+                updateTimeWA.textContent = `${formatClock('wa')} WA time`;
+                updateTimeBC.textContent = `${formatClock('bc')} BC time`;
 
                 renderData();
             } catch (error) {
@@ -1923,6 +2001,7 @@ function doSwap(){
 
         fetchData();
         setInterval(fetchData, 300000);
+        setInterval(updateClocks, 1000);
 
         // Force smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
