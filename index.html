@@ -766,14 +766,10 @@
 }
 
 /* Santa flyover under the Last checked line */
-.bb-fly { position: absolute; inset: 0; transform: translateX(-460px); animation: bb-fly-ltr 14s linear infinite; }
-.bb-fly.bb-fly-rev { animation-name: bb-fly-rtl; }
-@keyframes bb-fly-ltr { 0% { transform: translateX(-460px); } 82% { transform: translateX(100%); } 100% { transform: translateX(100%); } }
-@keyframes bb-fly-rtl { 0% { transform: translateX(100%); } 82% { transform: translateX(-460px); } 100% { transform: translateX(-460px); } }
-.bb-bob { position: absolute; left: 0; top: 16px; animation: bb-bob 1.6s ease-in-out infinite; }
-.bb-fly-rev .bb-bob { transform: scaleX(-1); animation: bb-bob-rev 1.6s ease-in-out infinite; }
-@keyframes bb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes bb-bob-rev { 0%, 100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-5px); } }
+.bb-fly { position: absolute; inset: 0; transform: translateX(48%); animation: bb-fly 15s linear infinite; }
+@keyframes bb-fly { 0% { transform: translateX(-460px); } 72% { transform: translateX(100%); } 100% { transform: translateX(100%); } }
+.bb-bob { position: absolute; left: 0; top: 8px; animation: bb-bob 1.6s ease-in-out infinite; }
+@keyframes bb-bob { 50% { transform: translateY(-5px); } }
 .bb-kick { transform-box: fill-box; transform-origin: 0 0; animation: bb-kick 0.45s ease-in-out infinite alternate; }
 @keyframes bb-kick { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
 .bb-spark { animation: bb-spark 1.2s ease-in-out infinite; }
@@ -2180,12 +2176,6 @@ function doSwap(){
         }
 
         document.getElementById('titleLights').innerHTML = bbLights(28, 0, 0, true); // Holiday theme
-        const bbFlyEl = document.querySelector('.bb-fly');
-        if (bbFlyEl) {
-            bbFlyEl.addEventListener('animationiteration', () => {
-                bbFlyEl.classList.toggle('bb-fly-rev');
-            });
-        }
         fetchData();
         setInterval(fetchData, 300000);
         setInterval(updateClocks, 1000);
