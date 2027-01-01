@@ -36,11 +36,6 @@
 
   gtag('config', 'G-B8PT8H829G');
 </script>
-
-    <!-- Google Fonts for DeLorean Time Circuits Dymo Labels -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Michroma&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS - Production build -->
     <link rel="stylesheet" href="/dist/output.css">
@@ -60,7 +55,6 @@
             border: 2px solid rgba(255, 255, 255, 0.12);
             border-radius: 20px;
             backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
             padding: 48px 40px 40px 40px;
             text-align: center;
             position: relative;
@@ -549,6 +543,7 @@
         .animate-spin {
             animation: spin 1s linear infinite;
         }
+/* CSS TO ADD - Place these styles in the <style> section of your index.html */
 
 /* Schematic styles for integrated title card */
 @keyframes pulse-ring-intense {
@@ -657,6 +652,8 @@
     }
 }
 
+/* Make title card position relative for absolute-positioned compass */
+
 /* Fix Buy Me a Coffee button overflow on mobile */
 @media (max-width: 640px) {
     #bmc-wbtn {
@@ -679,504 +676,36 @@
     }
 }
 
-
-/* ===== Holiday & New Year theme (Dec 2026) ===== */
-#top { position: relative; z-index: 1; }
-
-/* Falling snow (moves with transform so phones don't repaint every frame) */
-.bb-snow {
-    position: fixed;
-    left: 0; right: 0; top: -660px; bottom: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-image:
-        radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
-        radial-gradient(2px 2px at 90px 140px, rgba(255,255,255,0.85) 50%, transparent 51%),
-        radial-gradient(3px 3px at 160px 70px, rgba(255,255,255,0.7) 50%, transparent 51%),
-        radial-gradient(2px 2px at 230px 190px, #fff 50%, transparent 51%),
-        radial-gradient(2.5px 2.5px at 280px 30px, rgba(255,255,255,0.75) 50%, transparent 51%);
-    background-size: 300px 220px;
-    opacity: 0.5;
-    animation: bb-fall 22s linear infinite;
-    will-change: transform;
-}
-.bb-snow.bb-snow2 { top: -680px; background-size: 420px 340px; opacity: 0.3; animation: bb-fall2 36s linear infinite; }
-@keyframes bb-fall { from { transform: translateY(0); } to { transform: translateY(660px); } }
-@keyframes bb-fall2 { from { transform: translateY(0); } to { transform: translateY(680px); } }
-
-/* Christmas light bulbs (shared by the title card string and the crossing wraps) */
-.bb-light { flex: none; display: flex; flex-direction: column; align-items: center; width: 9px; height: 19px; }
-.bb-sock { display: block; width: 5px; height: 5px; background: #14532d; border-radius: 1px; }
-.bb-bulb { display: block; width: 9px; height: 14px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; animation: bb-twinkle 2.6s ease-in-out infinite; }
-@keyframes bb-twinkle { 50% { opacity: 0.35; } }
-
-/* String of lights across the top of the title card */
-.bb-lights { position: absolute; top: 0; left: 24px; right: 24px; height: 36px; pointer-events: none; z-index: 1; }
-.bb-lights-wire { position: absolute; left: -12px; right: -12px; top: 8px; height: 2px; background: rgba(255,255,255,0.22); }
-.bb-lights-row { position: relative; display: flex; justify-content: space-between; }
-
-/* Lights wrapped around each crossing */
-.crossing-section { position: relative; padding: 26px; }
-.crossing-section > .crossing-header,
-.crossing-section > .cards-container { position: relative; z-index: 1; }
-.bb-wrap { position: absolute; inset: 0; pointer-events: none; }
-.bb-wrap-wire { position: absolute; inset: 20px; border: 2px solid rgba(255,255,255,0.22); border-radius: 26px; }
-.bb-wrap-top, .bb-wrap-bottom { position: absolute; left: 44px; right: 44px; height: 19px; display: flex; justify-content: space-between; }
-.bb-wrap-top { top: 2px; }
-.bb-wrap-bottom { bottom: 2px; }
-.bb-wrap-left, .bb-wrap-right { position: absolute; top: 44px; bottom: 44px; width: 19px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
-.bb-wrap-left { left: 2px; }
-.bb-wrap-right { right: 2px; }
-@media (max-width: 640px) {
-    /* Phones: fewer bulbs across, and let the wrap use some of the page margin so the cards keep their width */
-    .bb-lights-row .bb-light:nth-child(even),
-    .bb-wrap-top .bb-light:nth-child(even),
-    .bb-wrap-bottom .bb-light:nth-child(even) { display: none; }
-    .crossing-section { margin-left: -12px; margin-right: -12px; padding: 22px; }
-    .bb-wrap-wire { inset: 17px; border-radius: 22px; }
-    .bb-wrap-top { top: 0; }
-    .bb-wrap-bottom { bottom: 0; }
-    .bb-wrap-left { left: 0; }
-    .bb-wrap-right { right: 0; }
-}
-
-/* Schematic: crossings as ornaments */
-.bb-orn-link { position: relative; z-index: 20; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
-.bb-orn-cap { display: block; width: 9px; height: 6px; background: #d4a017; border-radius: 2px 2px 0 0; }
-.bb-orn { position: relative; display: block; width: 26px; height: 26px; border-radius: 50%; transition: transform 0.2s; }
-.bb-orn-link:hover .bb-orn { transform: scale(1.12); }
-.bb-orn::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(251,191,36,0.7); opacity: 0; animation: bb-ring 2.5s ease-out infinite; }
-@keyframes bb-ring { 0% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
-.bb-orn-red { background: radial-gradient(circle at 35% 30%, #fecaca 0, #dc2626 45%, #7f1d1d 100%); box-shadow: 0 0 16px rgba(239,68,68,0.55); }
-.bb-orn-gold { background: radial-gradient(circle at 35% 30%, #fef3c7 0, #f59e0b 45%, #92400e 100%); box-shadow: 0 0 16px rgba(251,191,36,0.55); }
-.bb-orn-silver { background: radial-gradient(circle at 35% 30%, #ffffff 0, #cbd5e1 45%, #475569 100%); box-shadow: 0 0 16px rgba(226,232,240,0.45); }
-.bb-orn-blue { background: radial-gradient(circle at 35% 30%, #dbeafe 0, #3b82f6 45%, #1e3a8a 100%); box-shadow: 0 0 16px rgba(59,130,246,0.55); }
-.bb-orn-green { background: radial-gradient(circle at 35% 30%, #bbf7d0 0, #16a34a 45%, #14532d 100%); box-shadow: 0 0 16px rgba(34,197,94,0.55); }
-
-.bb-holly { display: block; margin: 0 auto 4px; }
-
-/* Candy-cane frames: traffic cam pictures and the time-change notice */
-.traffic-cam-container.rounded-xl { padding: 6px; border: 0; border-radius: 14px; background: repeating-linear-gradient(45deg, #dc2626 0 10px, #f8fafc 10px 20px); }
-.traffic-cam-container img { display: block; width: 100%; border-radius: 9px; }
-.traffic-cam-container:has(> img[style*="none"]) { display: none; } /* hide the empty frame if a cam image fails to load */
-#time-change-notice.time-notice {
-    border: 6px solid transparent;
-    border-radius: 16px;
-    background:
-        linear-gradient(rgba(56,189,248,0.10), rgba(56,189,248,0.10)) padding-box,
-        linear-gradient(#0f4537, #0f4537) padding-box,
-        repeating-linear-gradient(45deg, #dc2626 0 10px, #f8fafc 10px 20px) border-box;
-}
-
-/* Flag wave animation on Peace Arch */
+/* ===== New Year 2027 ===== */
+.bb-ny { position: relative; height: 300px; margin: -32px -40px 0; text-align: center; }
+.bb-ny-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bb-ny-title { position: relative; margin: 0; padding-top: 26px; font-size: 52px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: #fbbf24; }
+.bb-ny-arch { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+.bb-ny-arch svg { display: block; width: 128px; height: 176px; overflow: visible; filter: drop-shadow(0 0 0.6px #475569); }
+.bb-ny-ground { background: linear-gradient(90deg, transparent, #94a3b8, transparent); }
 .bb-wave { transform-box: fill-box; transform-origin: 100% 50%; animation: bb-wave 2.4s ease-in-out infinite; }
 @keyframes bb-wave { 50% { transform: skewY(5deg) scaleX(0.93); } }
-.bb-footer-holiday { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 13px; color: #fde68a; }
-
-/* ===== DeLorean Time Circuits New Year 2027 Countdown ===== */
-.bb-tc-stage {
-    width: 100%;
-    max-width: 44rem;
-    margin: 14px auto 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+@media (max-width: 640px) {
+    .bb-ny { height: 252px; }
+    .bb-ny-title { padding-top: 30px; font-size: min(36px, 9.4vw); }
+    .bb-ny-arch svg { width: 96px; height: 132px; }
 }
-
-.bb-tc-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 14px;
-    text-align: center;
-}
-
-.bb-tc-header-plate {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 6px 22px 5px;
-    background: linear-gradient(180deg, #b82020 0%, #991616 55%, #7e1111 100%);
-    border-top: 1.5px solid #e05252;
-    border-left: 1.5px solid #c53030;
-    border-right: 1.5px solid #5c0b0b;
-    border-bottom: 2px solid #450707;
-    border-radius: 2px;
-    box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    font-family: "Microgramma D Extended", "Eurostile Extended", "Michroma", "Archivo Black", "Helvetica Neue", Arial, sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    text-indent: 0.22em;
-    line-height: 1.2;
-    color: #ffffff;
-    text-transform: uppercase;
-    text-shadow:
-        0 -0.5px 0 rgba(255, 255, 255, 0.35),
-        0 1.5px 2px rgba(0, 0, 0, 0.9);
-}
-
-.bb-tc-stack {
-    width: 100%;
-    max-width: 640px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    box-shadow: 0 18px 28px rgba(0, 0, 0, 0.55);
-}
-
-.bb-tc-bar {
-    position: relative;
-    width: 100%;
-    padding: 10px 16px 8px;
-    border-radius: 3px;
-    background-color: #4c5056;
-    background-image:
-        radial-gradient(ellipse at 18% 25%, rgba(255, 255, 255, 0.14) 0%, transparent 32%),
-        radial-gradient(ellipse at 74% 68%, rgba(0, 0, 0, 0.28) 0%, transparent 38%),
-        radial-gradient(ellipse at 48% 15%, rgba(255, 255, 255, 0.1) 0%, transparent 26%),
-        radial-gradient(ellipse at 86% 24%, rgba(0, 0, 0, 0.24) 0%, transparent 30%),
-        radial-gradient(ellipse at 32% 82%, rgba(255, 255, 255, 0.09) 0%, transparent 28%),
-        linear-gradient(180deg, #5c6066 0%, #484c52 14%, #3e4248 86%, #2c2f34 100%);
-    border-top: 2px solid #767b83;
-    border-left: 2px solid #636870;
-    border-right: 2px solid #2b2e33;
-    border-bottom: 3px solid #1d1f23;
-    box-shadow:
-        0 8px 18px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.65);
-    box-sizing: border-box;
-}
-
-.bb-tc-bar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 2px;
-    opacity: 0.18;
-    pointer-events: none;
-    background-image:
-        radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
-        radial-gradient(rgba(0, 0, 0, 0.35) 1px, transparent 1px);
-    background-size: 6px 6px;
-    background-position: 0 0, 3px 3px;
-}
-
-.bb-tc-windows-row {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr auto 1fr auto 1fr;
-    align-items: end;
-    gap: 10px;
-}
-
-.bb-tc-window-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-}
-
-.bb-tc-dymo-top {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3px 10px 2px;
-    min-width: 72%;
-    background: linear-gradient(180deg, #b82020 0%, #991616 55%, #7e1111 100%);
-    border-top: 1px solid #dc4c4c;
-    border-left: 1px solid #c53030;
-    border-right: 1px solid #5c0b0b;
-    border-bottom: 1.5px solid #450707;
-    border-radius: 1.5px;
-    box-shadow:
-        0 1px 2px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    font-family: "Microgramma D Extended", "Eurostile Extended", "Michroma", "Archivo Black", "Helvetica Neue", Arial, sans-serif;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.19em;
-    text-indent: 0.19em;
-    line-height: 1.15;
-    color: #ffffff;
-    text-transform: uppercase;
-    text-shadow:
-        0 -0.5px 0 rgba(255, 255, 255, 0.35),
-        0 1px 1px rgba(0, 0, 0, 0.9);
-    white-space: nowrap;
-}
-
-.bb-tc-led-bezel {
-    width: 100%;
-    height: 60px;
-    padding: 5px 6px;
-    background: linear-gradient(180deg, #020203 0%, #090a0c 100%);
-    border-top: 2.5px solid #1e2024;
-    border-left: 2px solid #25282d;
-    border-right: 2px solid #5a5f67;
-    border-bottom: 2.5px solid #6b7079;
-    border-radius: 2px;
-    box-shadow:
-        inset 0 4px 10px rgba(0, 0, 0, 0.98),
-        inset 0 0 0 1px #000000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    position: relative;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-.bb-tc-led-bezel::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        172deg,
-        rgba(255, 255, 255, 0.065) 0%,
-        rgba(255, 255, 255, 0.015) 44%,
-        transparent 45%
-    );
-    pointer-events: none;
-}
-
-.bb-tc-digit-svg {
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    overflow: visible;
-    display: block;
-}
-
-.bb-tc-theme-red .seg-off {
-    fill: #340e05;
-}
-.bb-tc-theme-red .seg-on {
-    fill: #ff3b14;
-    filter: drop-shadow(0 0 3px rgba(255, 59, 20, 0.95))
-            drop-shadow(0 0 8px rgba(255, 42, 0, 0.72));
-}
-
-.bb-tc-theme-amber .seg-off {
-    fill: #332205;
-}
-.bb-tc-theme-amber .seg-on {
-    fill: #ffb81c;
-    filter: drop-shadow(0 0 3px rgba(255, 184, 28, 0.95))
-            drop-shadow(0 0 8px rgba(245, 158, 11, 0.72));
-}
-
-@media (max-width: 768px) {
-    /* Disable backdrop-filter & SVG drop-shadow filters on mobile to prevent WebKit/Blink tile-repaint flashes */
-    .title-card,
-    .note-section,
-    .crossing-header,
-    .wait-card,
-    .info-section {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
-    .title-card {
-        background: rgba(15, 62, 48, 0.94);
-    }
-    .crossing-header {
-        background: rgba(15, 62, 48, 0.94);
-    }
-    .wait-card {
-        background: rgba(12, 54, 42, 0.92);
-    }
-    .info-section {
-        background: rgba(12, 54, 42, 0.92);
-    }
-    .bb-tc-theme-red .seg-on,
-    .bb-tc-theme-amber .seg-on {
-        filter: none;
-    }
-}
-
-.bb-tc-colon-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 60px;
-    gap: 14px;
-    padding: 0 2px;
-}
-
-.bb-tc-colon-led {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fef9c3 0%, #fde047 55%, #eab308 100%);
-    box-shadow:
-        0 0 5px #fef08a,
-        0 0 11px rgba(250, 204, 21, 0.9);
-    transition: opacity 0.1s ease;
-}
-
-.bb-tc-colon-col.dim .bb-tc-colon-led {
-    opacity: 0.22;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
-}
-
-.bb-tc-dymo-bottom-wrap {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    margin-top: 6px;
-}
-
-.bb-tc-dymo-bottom {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 3.5px 16px 2.5px;
-    background: linear-gradient(180deg, #16181b 0%, #060708 100%);
-    border-top: 1px solid #474c54;
-    border-left: 1px solid #2b2e33;
-    border-right: 1px solid #000000;
-    border-bottom: 1.5px solid #000000;
-    border-radius: 1.5px;
-    box-shadow:
-        0 1px 2px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    font-family: "Microgramma D Extended", "Eurostile Extended", "Michroma", "Archivo Black", "Helvetica Neue", Arial, sans-serif;
-    font-size: 9.5px;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-    line-height: 1.15;
-    color: #f8fafc;
-    text-transform: uppercase;
-    text-shadow:
-        0 -0.5px 0 rgba(255, 255, 255, 0.25),
-        0 1px 1px rgba(0, 0, 0, 0.95);
-}
-
-.bb-tc-dymo-flag {
-    width: 14px;
-    height: 14px;
-    display: inline-block;
-    vertical-align: middle;
-}
-
-.bb-tc-bar.midnight-reached {
-    border-top-color: #fde047;
-    box-shadow:
-        0 0 24px rgba(250, 204, 21, 0.4),
-        inset 0 1px 0 rgba(254, 240, 138, 0.45);
-}
-
-@media (max-width: 720px) {
-    .bb-tc-header-plate {
-        font-size: 13px;
-        padding: 5px 16px 4px;
-        letter-spacing: 0.18em;
-        text-indent: 0.18em;
-    }
-    .bb-tc-bar {
-        padding: 8px 10px 6px;
-    }
-    .bb-tc-windows-row {
-        gap: 6px;
-    }
-    .bb-tc-led-bezel,
-    .bb-tc-colon-col {
-        height: 48px;
-    }
-    .bb-tc-led-bezel {
-        padding: 4px 4px;
-        gap: 1.5px;
-    }
-    .bb-tc-dymo-top {
-        font-size: 8px;
-        padding: 2.5px 7px 2px;
-        letter-spacing: 0.14em;
-        text-indent: 0.14em;
-    }
-    .bb-tc-colon-led {
-        width: 6.5px;
-        height: 6.5px;
-    }
-    .bb-tc-colon-col {
-        gap: 10px;
-    }
-    .bb-tc-dymo-bottom {
-        font-size: 8px;
-        padding: 3px 10px 2px;
-        letter-spacing: 0.14em;
-    }
-}
-
-@media (max-width: 440px) {
-    .bb-tc-header-plate {
-        font-size: 11px;
-        padding: 4px 12px 3.5px;
-        letter-spacing: 0.14em;
-        text-indent: 0.14em;
-    }
-    .bb-tc-led-bezel,
-    .bb-tc-colon-col {
-        height: 38px;
-    }
-    .bb-tc-windows-row {
-        gap: 4px;
-    }
-    .bb-tc-dymo-top {
-        font-size: 6.5px;
-        padding: 2px 4px 1.5px;
-        letter-spacing: 0.1em;
-        text-indent: 0.1em;
-    }
-    .bb-tc-colon-led {
-        width: 5px;
-        height: 5px;
-    }
-    .bb-tc-colon-col {
-        gap: 8px;
-    }
-    .bb-tc-dymo-bottom {
-        font-size: 6.8px;
-        padding: 2.5px 8px 2px;
-        letter-spacing: 0.1em;
-    }
-}
-/* ===== End DeLorean Time Circuits ===== */
-
-@media (prefers-reduced-motion: reduce) {
-    .bb-snow, .bb-bulb, .bb-orn::after, .bb-wave { animation: none; }
-}
-/* ===== End holiday theme ===== */
+@media (prefers-reduced-motion: reduce) { .bb-wave { animation: none; } }
+/* ===== End New Year 2027 ===== */
 
     </style>
 </head>
 <body class="p-4">
-    <!-- Holiday theme: snow -->
-    <div class="bb-snow" aria-hidden="true"></div>
-    <div class="bb-snow bb-snow2" aria-hidden="true"></div>
     <div class="max-w-6xl mx-auto" id="top">
 <!-- Header / Integrated Title Card -->
         <div class="title-card mb-6">
-            <!-- Holiday theme: string of lights (bulbs added by bbLights() in the script below) -->
-            <div class="bb-lights" aria-hidden="true">
-                <div class="bb-lights-wire"></div>
-                <div class="bb-lights-row" id="titleLights"></div>
-            </div>
 
             <!-- Header Section -->
-            <div class="text-center">
+            <div class="text-center mb-8">
                 <!-- Emoji Row -->
                 <div class="emojis">
                     <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f1fa-1f1f8.svg" alt="US Flag">
-                    <svg width="52" height="52" viewBox="0 0 64 64" role="img" aria-label="BorderBug ladybug wearing a Santa hat"><g stroke="#0f172a" stroke-width="3" stroke-linecap="round"><line x1="15" y1="36" x2="7" y2="32"/><line x1="13" y1="44" x2="5" y2="46"/><line x1="17" y1="52" x2="10" y2="58"/><line x1="49" y1="36" x2="57" y2="32"/><line x1="51" y1="44" x2="59" y2="46"/><line x1="47" y1="52" x2="54" y2="58"/></g><circle cx="32" cy="25" r="9" fill="#0f172a"/><circle cx="28.5" cy="27" r="1.4" fill="#ffffff"/><circle cx="35.5" cy="27" r="1.4" fill="#ffffff"/><ellipse cx="32" cy="43" rx="19" ry="17.5" fill="#dc2626"/><line x1="32" y1="27" x2="32" y2="60" stroke="#0f172a" stroke-width="2.5"/><circle cx="23" cy="37" r="3.6" fill="#0f172a"/><circle cx="41" cy="37" r="3.6" fill="#0f172a"/><circle cx="24" cy="50" r="3.2" fill="#0f172a"/><circle cx="40" cy="50" r="3.2" fill="#0f172a"/><path d="M23 19 C24 9 34 3 47 6 C41 9 40 13 41 19 Z" fill="#b91c1c"/><rect x="21" y="16" width="22" height="6" rx="3" fill="#f8fafc"/><circle cx="47.5" cy="6" r="4" fill="#f8fafc"/></svg>
+                    <span>🐞</span>
                     <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f1e8-1f1e6.svg" alt="Canada Flag">
                 </div>
                 
@@ -1221,128 +750,30 @@
                     </a>
                 </div>
 
-                <!-- New Year 2027 DeLorean Time Circuits Countdown -->
-                <div class="bb-tc-stage" aria-label="New Year 2027 DeLorean Time Circuits Countdown">
-                    <div class="bb-tc-header">
-                        <h2 class="bb-tc-header-plate">COUNTDOWN TO 2027</h2>
-                    </div>
-
-                    <div class="bb-tc-stack">
-                        <!-- Top Circuit Bar: British Columbia (Red-Orange LEDs, UTC-7) -->
-                        <div class="bb-tc-bar bb-tc-theme-red" id="bcBar" aria-label="British Columbia New Year 2027 Countdown">
-                            <div class="bb-tc-windows-row">
-                                <div class="bb-tc-window-col">
-                                    <span class="bb-tc-dymo-top">DAYS</span>
-                                    <div class="bb-tc-led-bezel" id="bcDaysDigits"></div>
-                                </div>
-                                <div class="bb-tc-window-col">
-                                    <span class="bb-tc-dymo-top">HOURS</span>
-                                    <div class="bb-tc-led-bezel" id="bcHourDigits"></div>
-                                </div>
-                                <div class="bb-tc-colon-col" data-colon aria-hidden="true">
-                                    <span class="bb-tc-colon-led"></span>
-                                    <span class="bb-tc-colon-led"></span>
-                                </div>
-                                <div class="bb-tc-window-col">
-                                    <span class="bb-tc-dymo-top">MIN</span>
-                                    <div class="bb-tc-led-bezel" id="bcMinDigits"></div>
-                                </div>
-                                <div class="bb-tc-colon-col" data-colon aria-hidden="true">
-                                    <span class="bb-tc-colon-led"></span>
-                                    <span class="bb-tc-colon-led"></span>
-                                </div>
-                                <div class="bb-tc-window-col">
-                                    <span class="bb-tc-dymo-top">SEC</span>
-                                    <div class="bb-tc-led-bezel" id="bcSecDigits"></div>
-                                </div>
-                            </div>
-                            <div class="bb-tc-dymo-bottom-wrap">
-                                <div class="bb-tc-dymo-bottom">
-                                    <img class="bb-tc-dymo-flag" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f1e8-1f1e6.svg" alt="Canada Flag">
-                                    <span id="bcBottomLabel">BRITISH COLUMBIA</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bottom Circuit Bar: Washington (Amber-Gold LEDs, UTC-8) -->
-                        <div class="bb-tc-bar bb-tc-theme-amber" id="waBar" aria-label="Washington New Year 2027 Countdown">
-                            <div class="bb-tc-windows-row">
-                                <div class="bb-tc-window-col">
-                                    <span class="bb-tc-dymo-top">DAYS</span>
-                                    <div class="bb-tc-led-bezel" id="waDaysDigits"></div>
-                                </div>
-                                <div class="bb-tc-window-col">
-                                    <span class="bb-tc-dymo-top">HOURS</span>
-                                    <div class="bb-tc-led-bezel" id="waHourDigits"></div>
-                                </div>
-                                <div class="bb-tc-colon-col" data-colon aria-hidden="true">
-                                    <span class="bb-tc-colon-led"></span>
-                                    <span class="bb-tc-colon-led"></span>
-                                </div>
-                                <div class="bb-tc-window-col">
-                                    <span class="bb-tc-dymo-top">MIN</span>
-                                    <div class="bb-tc-led-bezel" id="waMinDigits"></div>
-                                </div>
-                                <div class="bb-tc-colon-col" data-colon aria-hidden="true">
-                                    <span class="bb-tc-colon-led"></span>
-                                    <span class="bb-tc-colon-led"></span>
-                                </div>
-                                <div class="bb-tc-window-col">
-                                    <span class="bb-tc-dymo-top">SEC</span>
-                                    <div class="bb-tc-led-bezel" id="waSecDigits"></div>
-                                </div>
-                            </div>
-                            <div class="bb-tc-dymo-bottom-wrap">
-                                <div class="bb-tc-dymo-bottom">
-                                    <img class="bb-tc-dymo-flag" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f1fa-1f1f8.svg" alt="US Flag">
-                                    <span id="waBottomLabel">WASHINGTON</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Peace Arch, Snowmen & Outlined Evergreens Horizon (seated on time-notice candy-cane border) -->
-                <div aria-hidden="true" style="position: relative; height: 86px; width: 100%; max-width: 44rem; margin: 6px auto 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);">
-                <!-- Evergreens with crisp frosty outline -->
-                <svg viewBox="0 0 18 26" width="16" height="23" style="position: absolute; bottom: 0; left: 3%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#14532d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="22" height="31" style="position: absolute; bottom: 0; left: 7.5%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#166534" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="14" height="20" style="position: absolute; bottom: 0; left: 13%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#15803d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="19" height="27" style="position: absolute; bottom: 0; left: 18.5%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#14532d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="15" height="21" style="position: absolute; bottom: 0; left: 25%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#166534" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="21" height="30" style="position: absolute; bottom: 0; left: 31%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#15803d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="14" height="20" style="position: absolute; bottom: 0; left: 37.5%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#14532d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-
-                <svg viewBox="0 0 18 26" width="15" height="21" style="position: absolute; bottom: 0; left: 60%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#166534" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="20" height="29" style="position: absolute; bottom: 0; left: 65.5%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#14532d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="14" height="20" style="position: absolute; bottom: 0; left: 72%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#15803d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="18" height="26" style="position: absolute; bottom: 0; left: 77.5%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#166534" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="23" height="33" style="position: absolute; bottom: 0; left: 83.5%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#14532d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="15" height="22" style="position: absolute; bottom: 0; left: 90%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#15803d" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                <svg viewBox="0 0 18 26" width="19" height="27" style="position: absolute; bottom: 0; left: 94.5%; filter: drop-shadow(0 0 1px rgba(248,250,252,0.75))"><path d="M9 1 L16 12 H12 L17 20 H1 L6 12 H2 Z" fill="#166534" stroke="#bbf7d0" stroke-width="0.9" stroke-linejoin="round"/><rect x="8" y="20" width="2" height="5" fill="#451a03"/><path d="M9 1 L12 6 H6 Z" fill="#f8fafc"/></svg>
-                
-                <!-- Flanking Snowmen -->
-                <svg viewBox="0 0 24 30" width="18" height="23" style="position: absolute; bottom: 0; left: calc(50% - 48px); filter: drop-shadow(0 0 0.7px #334155)"><line x1="6" y1="15" x2="1" y2="11" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/><line x1="18" y1="15" x2="23" y2="11" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="23" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.7"/><circle cx="12" cy="14.5" r="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.7"/><circle cx="12" cy="8" r="3.3" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.7"/><circle cx="12" cy="21.5" r="0.75" fill="#1e293b"/><circle cx="12" cy="24.5" r="0.75" fill="#1e293b"/><circle cx="12" cy="15" r="0.75" fill="#1e293b"/><circle cx="10.8" cy="7.3" r="0.55" fill="#0f172a"/><circle cx="13.2" cy="7.3" r="0.55" fill="#0f172a"/><polygon points="12,8.1 15.2,8.7 12,9.2" fill="#f97316"/><path d="M9.1 10.6 Q12 11.6 14.9 10.6" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M13.5 10.8 L14.8 14.2" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/><rect x="8.2" y="4.5" width="7.6" height="1.1" rx="0.5" fill="#1e293b"/><rect x="9.6" y="1.4" width="4.8" height="3.3" rx="0.4" fill="#1e293b"/><rect x="9.6" y="3.7" width="4.8" height="0.8" fill="#dc2626"/></svg>
-                <svg viewBox="0 0 24 30" width="18" height="23" style="position: absolute; bottom: 0; left: calc(50% + 30px); filter: drop-shadow(0 0 0.7px #334155)"><line x1="6" y1="15" x2="1" y2="11" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/><line x1="18" y1="15" x2="23" y2="11" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="23" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.7"/><circle cx="12" cy="14.5" r="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.7"/><circle cx="12" cy="8" r="3.3" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.7"/><circle cx="12" cy="21.5" r="0.75" fill="#1e293b"/><circle cx="12" cy="24.5" r="0.75" fill="#1e293b"/><circle cx="12" cy="15" r="0.75" fill="#1e293b"/><circle cx="10.8" cy="7.3" r="0.55" fill="#0f172a"/><circle cx="13.2" cy="7.3" r="0.55" fill="#0f172a"/><polygon points="12,8.1 8.8,8.7 12,9.2" fill="#f97316"/><path d="M9.1 10.6 Q12 11.6 14.9 10.6" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M10.5 10.8 L9.2 14.2" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/><path d="M9 5.3 C9.2 2.4 14.8 2.4 15 5.3 Z" fill="#dc2626"/><rect x="8.5" y="4.7" width="7" height="1.2" rx="0.6" fill="#f8fafc"/><circle cx="12" cy="1.8" r="1.1" fill="#f8fafc"/></svg>
-
-                <!-- Peace Arch -->
-                <svg viewBox="0 0 88 121" width="55" height="76" role="img" aria-label="Peace Arch" style="position: absolute; bottom: 0; left: 50%; margin-left: -27.5px; filter: drop-shadow(0 0 0.6px #475569) drop-shadow(0 0 0.6px #475569)"><line x1="34" y1="2" x2="34" y2="31" stroke="#cbd5e1" stroke-width="1.1"/><circle cx="34" cy="1.6" r="0.9" fill="#fde68a"/><g class="bb-wave"><rect x="19" y="3" width="15" height="8.5" fill="#ffffff"/><rect x="19" y="3" width="3.6" height="8.5" fill="#d52b1e"/><rect x="30.4" y="3" width="3.6" height="8.5" fill="#d52b1e"/><path d="M26.5 4.6 L27.3 6.2 L28.6 5.8 L28.1 7.6 L29 7.9 L26.9 9.4 L26.9 10.4 L26.1 10.4 L26.1 9.4 L24 7.9 L24.9 7.6 L24.4 5.8 L25.7 6.2 Z" fill="#d52b1e"/></g><line x1="54" y1="2" x2="54" y2="31" stroke="#cbd5e1" stroke-width="1.1"/><circle cx="54" cy="1.6" r="0.9" fill="#fde68a"/><g class="bb-wave" style="animation-delay: .4s; transform-origin: 0 50%"><rect x="54" y="3" width="15" height="8.5" fill="#ffffff"/><g fill="#b22234"><rect x="54" y="3" width="15" height="1.2"/><rect x="54" y="5.45" width="15" height="1.2"/><rect x="54" y="7.9" width="15" height="1.2"/><rect x="54" y="10.3" width="15" height="1.2"/></g><rect x="54" y="3" width="6.4" height="4.6" fill="#3c3b6e"/></g><polygon points="6,40 44,30 82,40" fill="#f1f5f9"/><polygon points="13,39 44,32.6 75,39" fill="none" stroke="#cbd5e1" stroke-width="0.7"/><rect x="6" y="40" width="76" height="3.5" fill="#f8fafc"/><rect x="9" y="43.5" width="70" height="9" fill="#e9eef3"/><rect x="16" y="47.2" width="56" height="1.6" rx="0.5" fill="#64748b"/><rect x="8" y="52.5" width="72" height="2" fill="#f8fafc"/><rect x="10" y="54.5" width="24" height="58" fill="#e2e8f0"/><rect x="54" y="54.5" width="24" height="58" fill="#e2e8f0"/><rect x="9" y="54.5" width="26" height="2.4" fill="#f8fafc"/><rect x="53" y="54.5" width="26" height="2.4" fill="#f8fafc"/><rect x="31" y="56.9" width="3" height="55.6" fill="#cbd5e1"/><rect x="54" y="56.9" width="3" height="55.6" fill="#cbd5e1"/><rect x="14" y="61" width="14" height="47" fill="none" stroke="#cbd5e1" stroke-width="0.7"/><rect x="61" y="61" width="13" height="47" fill="none" stroke="#cbd5e1" stroke-width="0.7"/><rect x="6" y="112.5" width="76" height="4" fill="#dbe2ea" stroke="#334155" stroke-width="0.9"/><rect x="3" y="116.5" width="82" height="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.1"/></svg>
-                </div>
-
                 <!-- Error Message -->
                 <div id="errorMessage" class="hidden mt-4 p-4 bg-red-900 bg-opacity-30 border border-red-500 border-opacity-30 rounded-lg">
                     <p class="font-semibold">Error loading data</p>
                     <p class="text-sm mt-1 opacity-80" id="errorText"></p>
                 </div>
             </div>
+
+            <!-- New Year 2027: fireworks over the Peace Arch -->
+            <div class="bb-ny">
+                <canvas id="nySky" class="bb-ny-sky" aria-hidden="true"></canvas>
+                <h2 class="bb-ny-title">Happy New Year!</h2>
+                <div class="bb-ny-arch"><svg viewBox="0 0 88 121" role="img" aria-label="Peace Arch with the Canadian and U.S. flags"><line x1="34" y1="2" x2="34" y2="31" stroke="#cbd5e1" stroke-width="1.1"/><circle cx="34" cy="1.6" r="0.9" fill="#fde68a"/><g class="bb-wave"><rect x="19" y="3" width="15" height="8.5" fill="#ffffff"/><rect x="19" y="3" width="3.6" height="8.5" fill="#d52b1e"/><rect x="30.4" y="3" width="3.6" height="8.5" fill="#d52b1e"/><path d="M26.5 4.6 L27.3 6.2 L28.6 5.8 L28.1 7.6 L29 7.9 L26.9 9.4 L26.9 10.4 L26.1 10.4 L26.1 9.4 L24 7.9 L24.9 7.6 L24.4 5.8 L25.7 6.2 Z" fill="#d52b1e"/></g><line x1="54" y1="2" x2="54" y2="31" stroke="#cbd5e1" stroke-width="1.1"/><circle cx="54" cy="1.6" r="0.9" fill="#fde68a"/><g class="bb-wave" style="animation-delay: .4s; transform-origin: 0 50%"><rect x="54" y="3" width="15" height="8.5" fill="#ffffff"/><g fill="#b22234"><rect x="54" y="3" width="15" height="1.2"/><rect x="54" y="5.45" width="15" height="1.2"/><rect x="54" y="7.9" width="15" height="1.2"/><rect x="54" y="10.3" width="15" height="1.2"/></g><rect x="54" y="3" width="6.4" height="4.6" fill="#3c3b6e"/></g><polygon points="6,40 44,30 82,40" fill="#f1f5f9"/><polygon points="13,39 44,32.6 75,39" fill="none" stroke="#cbd5e1" stroke-width="0.7"/><rect x="6" y="40" width="76" height="3.5" fill="#f8fafc"/><rect x="9" y="43.5" width="70" height="9" fill="#e9eef3"/><rect x="16" y="47.2" width="56" height="1.6" rx="0.5" fill="#64748b"/><rect x="8" y="52.5" width="72" height="2" fill="#f8fafc"/><rect x="10" y="54.5" width="24" height="58" fill="#e2e8f0"/><rect x="54" y="54.5" width="24" height="58" fill="#e2e8f0"/><rect x="9" y="54.5" width="26" height="2.4" fill="#f8fafc"/><rect x="53" y="54.5" width="26" height="2.4" fill="#f8fafc"/><rect x="31" y="56.9" width="3" height="55.6" fill="#cbd5e1"/><rect x="54" y="56.9" width="3" height="55.6" fill="#cbd5e1"/><rect x="14" y="61" width="14" height="47" fill="none" stroke="#cbd5e1" stroke-width="0.7"/><rect x="61" y="61" width="13" height="47" fill="none" stroke="#cbd5e1" stroke-width="0.7"/><rect x="6" y="112.5" width="76" height="4" fill="#dbe2ea" stroke="#334155" stroke-width="0.9"/><rect x="3" y="116.5" width="82" height="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.1"/></svg></div>
+            </div>
+
+            <!-- Divider (also the ground line for the Peace Arch) -->
+            <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-slate-600 to-transparent mb-8 bb-ny-ground"></div>
             
             <!-- Time Change Notice (B.C. permanent DST) -->
             <div id="time-change-notice" class="time-notice" role="note">
                 <p class="time-notice-heading">
                     <span class="time-notice-emoji" aria-hidden="true">⏰</span>
-                    <span>FYI: British Columbia is now one hour ahead of Washington</span>
+                    <span>FYI: British Columbia is one hour ahead of Washington</span>
                 </p>
-                <p>Washington fell back to standard time on Nov. 1, while B.C. is sticking with daylight saving time <a href="https://www.cascadiadaily.com/2026/oct/29/tired-of-waiting-b-c-ditches-daylight-saving-time-while-wa-falls-back/" target="_blank" rel="noopener noreferrer">permanently</a>. The two will realign on March 14, 2027, when Washington springs forward.</p>
+                <p>Washington fell back to standard time on Nov. 1, 2026, while B.C. is sticking with daylight saving time <a href="https://www.cascadiadaily.com/2026/oct/29/tired-of-waiting-b-c-ditches-daylight-saving-time-while-wa-falls-back/" target="_blank" rel="noopener noreferrer">permanently</a>. The two will realign on March 14, 2027, when Washington springs forward.</p>
             </div>
             
             <!-- Mini Context Note -->
@@ -1369,7 +800,7 @@
                 </div>
 
                 <div class="text-center mb-6">
-                    <p class="text-slate-200 text-base font-medium">Click an ornament to see wait times</p>
+                    <p class="text-slate-200 text-base font-medium">Click dot to see wait times</p>
                     <p class="text-slate-400 text-sm">Relative locations from west to east</p>
                 </div>
 
@@ -1386,7 +817,11 @@
                                 <span class="block text-xs text-red-400 font-bold uppercase tracking-tight">BC</span>
                             </div>
                             <div class="order-2 flex flex-col items-center relative">
-                                <a href="#point-roberts" class="bb-orn-link" aria-label="Jump to Point Roberts / Tsawwassen wait times"><span class="bb-orn-cap"></span><span class="bb-orn bb-orn-green"></span></a>
+                                <a href="#point-roberts" class="block">
+                                    <div class="w-8 h-8 rounded border-2 border-amber-400 bg-[#022c22] flex items-center justify-center opacity-80 z-20 cursor-pointer hover:opacity-100 transition-opacity">
+                                        <div class="w-1.5 h-1.5 bg-amber-400 rounded-sm"></div>
+                                    </div>
+                                </a>
                                 <span class="hidden md:block absolute top-10 name-box font-black text-white uppercase tracking-widest bg-[#063b31] px-2 py-1 border border-slate-700/50 rounded shadow-xl z-30">
                                     Point Roberts /<br>Tsawwassen
                                 </span>
@@ -1424,7 +859,11 @@
                                     <span class="block text-xs text-red-400 font-bold uppercase tracking-tight">BC</span>
                                 </div>
                                 <div class="order-2 flex flex-col items-center relative">
-                                    <a href="#peace-arch" class="bb-orn-link" aria-label="Jump to Peace Arch wait times"><span class="bb-orn-cap"></span><span class="bb-orn bb-orn-red"></span></a>
+                                    <a href="#peace-arch" class="block">
+                                        <div class="pulse-dot w-8 h-8 rounded-full border-2 border-amber-400 bg-[#022c22] flex items-center justify-center shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+                                            <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div>
+                                        </div>
+                                    </a>
                                     <span class="hidden md:block absolute top-10 name-box font-black text-white uppercase tracking-widest bg-[#063b31] px-2 py-1 border border-slate-700/50 rounded shadow-xl z-30">Peace Arch</span>
                                     <span class="mobile-crossing-label">Peace Arch</span>
                                 </div>
@@ -1442,7 +881,11 @@
                                     <span class="block text-xs text-red-400 font-bold uppercase tracking-tight">BC</span>
                                 </div>
                                 <div class="order-2 flex flex-col items-center relative">
-                                    <a href="#pacific-highway" class="bb-orn-link" aria-label="Jump to Pacific Highway wait times"><span class="bb-orn-cap"></span><span class="bb-orn bb-orn-gold"></span></a>
+                                    <a href="#pacific-highway" class="block">
+                                        <div class="pulse-dot w-8 h-8 rounded-full border-2 border-amber-400 bg-[#022c22] flex items-center justify-center shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+                                            <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div>
+                                        </div>
+                                    </a>
                                     <span class="hidden md:block absolute top-10 name-box font-black text-white uppercase tracking-widest bg-[#063b31] px-2 py-1 border border-slate-700/50 rounded shadow-xl z-30">Pacific Hwy</span>
                                     <span class="mobile-crossing-label">Pacific Hwy</span>
                                 </div>
@@ -1461,7 +904,11 @@
                                 <span class="block text-xs text-red-400 font-bold uppercase tracking-tight">BC</span>
                             </div>
                             <div class="order-2 flex flex-col items-center relative">
-                                <a href="#lynden" class="bb-orn-link" aria-label="Jump to Lynden / Aldergrove wait times"><span class="bb-orn-cap"></span><span class="bb-orn bb-orn-silver"></span></a>
+                                <a href="#lynden" class="block">
+                                    <div class="pulse-dot w-8 h-8 rounded-full border-2 border-amber-400 bg-[#022c22] flex items-center justify-center shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+                                        <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div>
+                                    </div>
+                                </a>
                                 <span class="hidden md:block absolute top-10 name-box font-black text-white uppercase tracking-widest bg-[#063b31] px-2 py-1 border border-slate-700/50 rounded shadow-xl z-30">
                                     Lynden /<br>Aldergrove
                                 </span>
@@ -1480,7 +927,11 @@
                                 <span class="block text-xs text-red-400 font-bold uppercase tracking-tight">BC</span>
                             </div>
                             <div class="order-2 flex flex-col items-center relative">
-                                <a href="#sumas" class="bb-orn-link" aria-label="Jump to Sumas / Abbotsford wait times"><span class="bb-orn-cap"></span><span class="bb-orn bb-orn-blue"></span></a>
+                                <a href="#sumas" class="block">
+                                    <div class="pulse-dot w-8 h-8 rounded-full border-2 border-amber-400 bg-[#022c22] flex items-center justify-center shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+                                        <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div>
+                                    </div>
+                                </a>
                                 <span class="hidden md:block absolute top-10 name-box font-black text-white uppercase tracking-widest bg-[#063b31] px-2 py-1 border border-slate-700/50 rounded shadow-xl z-30">
                                     Sumas /<br>Abbotsford
                                 </span>
@@ -1774,7 +1225,7 @@ function doSwap(){
         <!-- Footer -->
         <div class="footer p-6 mt-8 text-center text-sm opacity-80 leading-relaxed">
             <p class="font-semibold mb-3"><strong>Data Sources & Attribution</strong></p>
-            <p class="mb-3">BorderBug by <a href="https://btpayne.com/" target="_blank" rel="noopener noreferrer">Benjamin Payne</a>. © 2026</p>
+            <p class="mb-3">BorderBug by <a href="https://btpayne.com/" target="_blank" rel="noopener noreferrer">Benjamin Payne</a>. © 2027</p>
             <p>• Wait time data: Whatcom Council of Governments (WCOG), U.S. Customs and Border Protection (CBP), Canada Border Services Agency (CBSA)</p>
             <p>• Traffic cam images: BC Ministry of Transportation and Transit, Washington State Department of Transportation</p>
             <p>• Weather data: National Oceanic and Atmospheric Administration (NOAA), Environment and Climate Change Canada (Government of Canada) via Open-Meteo.com</p>
@@ -1782,7 +1233,6 @@ function doSwap(){
             <p class="text-xs opacity-60 mt-3">Contains information licensed under Canada's Open Government Licence</p>
             <p class="text-xs opacity-60">Wait times are estimates and may vary</p>
             <p class="text-xs opacity-60">This is an unofficial third-party application and is not endorsed by any government agency</p>
-            <p class="bb-footer-holiday"><span aria-hidden="true">⛄</span>Safe travels and happy holidays<span aria-hidden="true">⛄</span></p>
         </div>
     </div>
 <script>
@@ -2458,52 +1908,17 @@ function doSwap(){
             `;
         }
 
-        // ===== Holiday theme (Dec 2026): Christmas light strings =====
-        const BB_LIGHT_COLORS = [
-            ['#ef4444', 'rgba(239,68,68,0.75)'],
-            ['#fbbf24', 'rgba(251,191,36,0.75)'],
-            ['#22c55e', 'rgba(34,197,94,0.75)'],
-            ['#3b82f6', 'rgba(59,130,246,0.75)'],
-            ['#f8fafc', 'rgba(248,250,252,0.7)']
-        ];
-
-        function bbLights(count, offset, rotate, sag) {
-            let html = '';
-            for (let i = 0; i < count; i++) {
-                const [color, glow] = BB_LIGHT_COLORS[(i + offset) % BB_LIGHT_COLORS.length];
-                const delay = (((i + offset) * 0.37) % 2.6).toFixed(2);
-                const wrapStyle = (rotate ? `transform: rotate(${rotate}deg);` : '') + (sag ? `padding-top: ${i % 2 ? 7 : 4}px;` : '');
-                html += `<span class="bb-light" style="${wrapStyle}"><span class="bb-sock"></span><span class="bb-bulb" style="background: ${color}; box-shadow: 0 0 10px 2px ${glow}; animation-delay: ${delay}s"></span></span>`;
-            }
-            return html;
-        }
-
-        // Lights wrapped around all four sides of a crossing section
-        function bbWrapHtml() {
-            return `<div class="bb-wrap" aria-hidden="true">
-                <div class="bb-wrap-wire"></div>
-                <div class="bb-wrap-top">${bbLights(30, 1, 180)}</div>
-                <div class="bb-wrap-bottom">${bbLights(30, 3, 0)}</div>
-                <div class="bb-wrap-left">${bbLights(16, 2, 90)}</div>
-                <div class="bb-wrap-right">${bbLights(16, 4, -90)}</div>
-            </div>`;
-        }
-
-        const BB_HOLLY_SVG = '<svg class="bb-holly" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M15 12 C10 4 4 4 1 7 C4 8 3 11 6 12 C5 14 8 16 10 15 C11 17 14 16 15 12Z" fill="#22c55e"/><path d="M15 12 C20 4 26 4 29 7 C26 8 27 11 24 12 C25 14 22 16 20 15 C19 17 16 16 15 12Z" fill="#16a34a"/><circle cx="12.5" cy="13.5" r="3" fill="#ef4444"/><circle cx="17.5" cy="13.5" r="3" fill="#f87171"/><circle cx="15" cy="17.5" r="3" fill="#dc2626"/></svg>';
-        // ===== End holiday theme helpers =====
-
         function renderData() {
             const content = document.getElementById('content');
 
+            
             content.innerHTML = CROSSING_PAIRS.map((pair, index) => {
                 const usPort = findUSPort(pair);
                 const canadaPort = findCanadaPort(pair);
                 
                 return `
                     <div id="${pair.anchorId}" class="crossing-section">
-                        ${bbWrapHtml()}
                         <div class="crossing-header">
-                            ${BB_HOLLY_SVG}
                             <h2>${pair.header}</h2>
                             <p>${pair.subhead}</p>
                         </div>
@@ -2511,9 +1926,12 @@ function doSwap(){
                             ${renderUSCard(usPort, pair, index)}
                             ${renderCanadaCard(canadaPort, pair, index)}
                         </div>
+                        ${index < CROSSING_PAIRS.length - 1 ? '<div class="divider my-8"></div>' : ''}
                     </div>
                 `;
             }).join('');
+            
+
         }
 
         async function fetchData() {
@@ -2605,182 +2023,80 @@ function doSwap(){
             }
         }
 
-        // ===== DeLorean Time Circuits 2027 Countdown Engine =====
-        (function initTimeCircuits() {
-            const SEGMENT_POLYGONS = {
-                A: "10.5,4 28.5,4 25.5,9.5 12.2,9.5",
-                B: "29.5,5 32.5,8.5 30.2,26 26.8,24 28.4,10.5",
-                C: "26.6,30.5 29.8,28.5 27.6,47.5 24,51 23,45.5",
-                D: "7.5,52 23,52 21.5,46.5 9.2,46.5",
-                E: "6.5,28.5 9.8,30.5 8.2,45.5 4.2,49.5 3.5,46.5",
-                F: "9.2,6 11.5,10.5 10,24 6.6,26 5.5,23 7.5,8.5",
-                G: "8.2,27.2 11.2,24.6 25.6,24.6 28.2,27.2 25.2,29.8 10.8,29.8"
-            };
-
-            const DIGIT_MAP = {
-                "0": ["A", "B", "C", "D", "E", "F"],
-                "1": ["B", "C"],
-                "2": ["A", "B", "G", "E", "D"],
-                "3": ["A", "B", "G", "C", "D"],
-                "4": ["F", "G", "B", "C"],
-                "5": ["A", "F", "G", "C", "D"],
-                "6": ["A", "F", "G", "E", "C", "D"],
-                "7": ["A", "B", "C"],
-                "8": ["A", "B", "C", "D", "E", "F", "G"],
-                "9": ["A", "B", "C", "D", "F", "G"],
-                "-": ["G"],
-                " ": []
-            };
-
-            const ALL_SEGMENTS = ["A", "B", "C", "D", "E", "F", "G"];
-
-            function createDigitSlot() {
-                const svgNS = "http://www.w3.org/2000/svg";
-                const svg = document.createElementNS(svgNS, "svg");
-                svg.setAttribute("viewBox", "0 0 36 56");
-                svg.setAttribute("class", "bb-tc-digit-svg");
-                svg.setAttribute("aria-hidden", "true");
-
-                const segElements = {};
-                ALL_SEGMENTS.forEach(key => {
-                    const poly = document.createElementNS(svgNS, "polygon");
-                    poly.setAttribute("points", SEGMENT_POLYGONS[key]);
-                    poly.setAttribute("class", "seg-off");
-                    svg.appendChild(poly);
-                    segElements[key] = poly;
-                });
-
-                return { svg, segElements, currentChar: null };
-            }
-
-            function buildWindow(containerId, count) {
-                const container = document.getElementById(containerId);
-                if (!container) return [];
-                container.innerHTML = "";
-                const slots = [];
-                for (let i = 0; i < count; i++) {
-                    const slot = createDigitSlot();
-                    container.appendChild(slot.svg);
-                    slots.push(slot);
-                }
-                return slots;
-            }
-
-            function setWindowText(slots, str) {
-                const padded = String(str).padStart(slots.length, "0").slice(-slots.length);
-                for (let i = 0; i < slots.length; i++) {
-                    const ch = padded[i];
-                    const slot = slots[i];
-                    if (slot.currentChar === ch) continue;
-                    slot.currentChar = ch;
-                    const activeSet = new Set(DIGIT_MAP[ch] || []);
-                    ALL_SEGMENTS.forEach(seg => {
-                        slot.segElements[seg].setAttribute(
-                            "class",
-                            activeSet.has(seg) ? "seg-on" : "seg-off"
-                        );
-                    });
-                }
-            }
-
-            const bcDisplay = {
-                days: buildWindow("bcDaysDigits", 2),
-                hour: buildWindow("bcHourDigits", 2),
-                min: buildWindow("bcMinDigits", 2),
-                sec: buildWindow("bcSecDigits", 2)
-            };
-
-            const waDisplay = {
-                days: buildWindow("waDaysDigits", 2),
-                hour: buildWindow("waHourDigits", 2),
-                min: buildWindow("waMinDigits", 2),
-                sec: buildWindow("waSecDigits", 2)
-            };
-
-            // BC = UTC-7 (permanent DST), WA = UTC-8 (PST)
-            const TARGET_BC_UTC = Date.parse("2027-01-01T00:00:00-07:00");
-            const TARGET_WA_UTC = Date.parse("2027-01-01T00:00:00-08:00");
-
-            const bcBar = document.getElementById("bcBar");
-            const waBar = document.getElementById("waBar");
-            const bcBottomLabel = document.getElementById("bcBottomLabel");
-            const waBottomLabel = document.getElementById("waBottomLabel");
-            const colons = document.querySelectorAll("[data-colon]");
-            let lastColonDim = null;
-
-            function getBreakdown(targetUtc, nowMs) {
-                const diff = targetUtc - nowMs;
-                if (diff <= 0) {
-                    return { reached: true, days: "00", hour: "00", min: "00", sec: "00" };
-                }
-                const totalSec = Math.ceil(diff / 1000);
-                const days = Math.min(99, Math.floor(totalSec / 86400));
-                const hour = Math.floor((totalSec % 86400) / 3600);
-                const min = Math.floor((totalSec % 3600) / 60);
-                const sec = totalSec % 60;
-                return {
-                    reached: false,
-                    days: String(days).padStart(2, "0"),
-                    hour: String(hour).padStart(2, "0"),
-                    min: String(min).padStart(2, "0"),
-                    sec: String(sec).padStart(2, "0")
-                };
-            }
-
-            function updateTimeCircuits() {
-                const now = Date.now();
-                const bc = getBreakdown(TARGET_BC_UTC, now);
-                const wa = getBreakdown(TARGET_WA_UTC, now);
-
-                setWindowText(bcDisplay.days, bc.days);
-                setWindowText(bcDisplay.hour, bc.hour);
-                setWindowText(bcDisplay.min, bc.min);
-                setWindowText(bcDisplay.sec, bc.sec);
-
-                if (bc.reached) {
-                    if (!bcBar.classList.contains("midnight-reached")) {
-                        bcBar.classList.add("midnight-reached");
-                        bcBottomLabel.innerHTML = "HAPPY 2027 &bull; BRITISH COLUMBIA";
-                    }
-                } else {
-                    if (bcBar.classList.contains("midnight-reached")) {
-                        bcBar.classList.remove("midnight-reached");
-                        bcBottomLabel.textContent = "BRITISH COLUMBIA";
-                    }
-                }
-
-                setWindowText(waDisplay.days, wa.days);
-                setWindowText(waDisplay.hour, wa.hour);
-                setWindowText(waDisplay.min, wa.min);
-                setWindowText(waDisplay.sec, wa.sec);
-
-                if (wa.reached) {
-                    if (!waBar.classList.contains("midnight-reached")) {
-                        waBar.classList.add("midnight-reached");
-                        waBottomLabel.innerHTML = "HAPPY 2027 &bull; WASHINGTON";
-                    }
-                } else {
-                    if (waBar.classList.contains("midnight-reached")) {
-                        waBar.classList.remove("midnight-reached");
-                        waBottomLabel.textContent = "WASHINGTON";
-                    }
-                }
-
-                const dimColons = Math.floor(now / 500) % 2 === 1;
-                if (dimColons !== lastColonDim) {
-                    lastColonDim = dimColons;
-                    colons.forEach(col => col.classList.toggle("dim", dimColons));
-                }
-            }
-
-            updateTimeCircuits();
-            setInterval(updateTimeCircuits, 250);
-        })();
-
-        document.getElementById('titleLights').innerHTML = bbLights(28, 0, 0, true); // Holiday theme
         fetchData();
         setInterval(fetchData, 300000);
         setInterval(updateClocks, 1000);
+
+        // ===== New Year 2027: fireworks =====
+        (function () {
+            const fw = {
+              start() {
+                cancelAnimationFrame(this.raf);
+                this.rockets = []; this.sparks = []; this.wait = 0; this.side = 1;
+                if (!this.cv) return;
+                if (this.mq.matches) { this.fit(); [[-1, 0], [1, 0]].forEach(([d]) => this.burst(this.aim(d))); for (let i = 0; i < 26; i++) this.step(1 / 60, true); this.paint(); return; }
+                this.fit();
+                for (let i = 0; i < 150; i++) this.step(1 / 60);
+                let last = performance.now();
+                const loop = (t) => { const dt = Math.min(0.033, (t - last) / 1000); last = t; this.fit(); this.step(dt); this.paint(); this.raf = requestAnimationFrame(loop); };
+                this.raf = requestAnimationFrame(loop);
+              },
+              fit() {
+                const c = this.cv, r = Math.min(2, window.devicePixelRatio || 1), w = c.offsetWidth, h = c.offsetHeight;
+                if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
+                this.W = w; this.H = h; this.R = r;
+              },
+              aim(side) {
+                const rnd = (a, b) => a + Math.random() * (b - a), small = this.W < 640, half = this.W / 2;
+                const x = small ? rnd(Math.min(104, half - 52), half - 52) : rnd(128, Math.min(222, half - 95)), y = small ? rnd(132, 178) : rnd(168, 200);
+                const colors = ['#fbbf24', '#f87171', '#7dd3fc', '#f8fafc', '#c4b5fd', '#86efac'];
+                return { x: half + side * x, y, size: small ? rnd(0.58, 0.72) : rnd(0.8, 1.05), color: colors[Math.floor(Math.random() * colors.length)] };
+              },
+              burst(b) {
+                const n = 78, two = Math.random() < 0.4;
+                for (let i = 0; i < n; i++) {
+                  const a = (i / n) * Math.PI * 2, v = (i % 3 === 0 ? 70 : i % 3 === 1 ? 110 : 145) * b.size * (0.92 + Math.random() * 0.16);
+                  this.sparks.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, life: 1.6 + Math.random() * 0.7, color: two && i % 3 === 0 ? '#fde68a' : b.color });
+                }
+              },
+              step(dt, still) {
+                this.wait -= dt;
+                if (!still && this.wait <= 0) {
+                  this.side = -this.side;
+                  const t = this.aim(this.side);
+                  this.rockets.push({ ...t, sx: t.x + (Math.random() - 0.5) * 40, t: 0, dur: 0.8 + Math.random() * 0.3 });
+                  this.wait = 0.55 + Math.random() * 0.6;
+                }
+                this.rockets = this.rockets.filter((k) => { k.t += dt / k.dur; if (k.t >= 1) { this.burst(k); return false; } return true; });
+                const drag = Math.pow(0.18, dt);
+                this.sparks = this.sparks.filter((s) => { s.age += dt; s.vx *= drag; s.vy = s.vy * drag + 34 * dt; s.x += s.vx * dt; s.y += s.vy * dt; return s.age < s.life; });
+              },
+              paint() {
+                const g = this.cv.getContext('2d');
+                g.setTransform(this.R, 0, 0, this.R, 0, 0); g.clearRect(0, 0, this.W, this.H);
+                g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+                for (const k of this.rockets) {
+                  const e = 1 - (1 - k.t) * (1 - k.t), x = k.sx + (k.x - k.sx) * e, y = this.H + (k.y - this.H) * e;
+                  g.globalAlpha = 0.75; g.strokeStyle = '#fde68a'; g.lineWidth = 1.8;
+                  g.beginPath(); g.moveTo(x, y); g.lineTo(x, Math.min(this.H, y + 20 * (1 - k.t) + 3)); g.stroke();
+                }
+                for (const s of this.sparks) {
+                  const f = 1 - s.age / s.life;
+                  g.globalAlpha = Math.min(1, f * 1.5); g.strokeStyle = s.color; g.lineWidth = 2;
+                  g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - s.vx * 0.16, s.y - s.vy * 0.16); g.stroke();
+                }
+                g.globalAlpha = 1;
+              }
+            };
+            fw.cv = document.getElementById('nySky');
+            fw.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+            fw.mq.addEventListener('change', () => fw.start());
+            // Only run while the fireworks are on screen
+            new IntersectionObserver((entries) => {
+                if (entries[entries.length - 1].isIntersecting) fw.start(); else cancelAnimationFrame(fw.raf);
+            }).observe(fw.cv);
+        })();
+        // ===== End New Year 2027 =====
 
         // Force smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2789,7 +2105,7 @@ function doSwap(){
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({
-                        behavior: 'smooth',
+                                               behavior: 'smooth',
                         block: 'start'
                     });
                 }
